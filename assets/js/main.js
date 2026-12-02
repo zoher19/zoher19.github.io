@@ -24,11 +24,12 @@
 
     renderPrices();
     renderPractice();
+    renderCourseFacts();
   }
 
   /* ---------- Prices from config ----------
      Markup: [data-price="<slug>"] containing [data-offer-badge], [data-offer-old],
-     [data-price-jd], [data-price-usd]. The HTML ships with the original price and
+     [data-price-jd], [data-price-usd], [data-offer-discount]. The HTML ships with the original price and
      the badge/old price hidden, so an expired offer price is never shown. */
   function renderPrices() {
     document.querySelectorAll('[data-price]').forEach(function (el) {
@@ -51,6 +52,33 @@
         badge.textContent = config.getOfferBadgeText();
         badge.hidden = !price.onOffer;
       }
+
+      var discount = el.querySelector('[data-offer-discount]');
+      if (discount) {
+        var percent = config.getDiscountPercent(el.getAttribute('data-price'));
+        discount.textContent = 'خصم ' + percent + '%';
+        discount.hidden = !price.onOffer || percent <= 0;
+      }
+    });
+  }
+
+  /* ---------- Course facts (hours / problems or tasks count) from config ----------
+     Markup: [data-course="<slug>"] containing [data-course-hours],
+     [data-course-count], [data-course-unit]. */
+  function renderCourseFacts() {
+    document.querySelectorAll('[data-course]').forEach(function (el) {
+      var course = config.getCourse(el.getAttribute('data-course'));
+      if (!course) return;
+
+      el.querySelectorAll('[data-course-hours]').forEach(function (node) {
+        if (course.hours) node.textContent = course.hours;
+      });
+      el.querySelectorAll('[data-course-count]').forEach(function (node) {
+        if (course.count) node.textContent = course.count;
+      });
+      el.querySelectorAll('[data-course-unit]').forEach(function (node) {
+        if (course.countUnit) node.textContent = course.countUnit;
+      });
     });
   }
 
@@ -108,26 +136,45 @@
     items.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ---------- Scroll hint (course hero) ---------- */
-  function initScrollHint() {
-    var hint = document.querySelector('.scroll-hint');
-    if (!hint) return;
+  /* ---------- Course images (home cards + course hero) ----------
+     Markup: <div class="course-media" data-course-image="<slug>" data-fallback="English name">
+               <img src="..." width height alt>
+             </div>
+     The src ships in the HTML (so it loads early); config.js image.src is the source
+     of truth and replaces it only if it differs. If the image fails, the frame shows
+     a dark green block with the English course name (see .course-media.is-broken). */
+  var SITE_ROOT = (function () {
+    var script = document.currentScript || document.querySelector('script[src*="assets/js/main.js"]');
+    var src = script ? script.getAttribute('src') : '';
+    return src.replace(/assets\/js\/main\.js.*$/, '');
+  })();
 
-    function update() {
-      if (window.scrollY > 10) {
-        hint.classList.add('is-hidden');
-        window.removeEventListener('scroll', update);
+  function initCourseImages() {
+    document.querySelectorAll('[data-course-image]').forEach(function (frame) {
+      var img = frame.querySelector('img');
+      if (!img) return;
+
+      function markBroken() { frame.classList.add('is-broken'); }
+      img.addEventListener('error', markBroken);
+      if (img.complete && img.getAttribute('src') && img.naturalWidth === 0) markBroken();
+
+      var course = config && config.getCourse(frame.getAttribute('data-course-image'));
+      if (!course) return;
+      if (course.nameEn) frame.setAttribute('data-fallback', course.nameEn);
+      if (course.image && course.image.src) {
+        var src = SITE_ROOT + course.image.src;
+        if (img.getAttribute('src') !== src) {
+          frame.classList.remove('is-broken');
+          img.setAttribute('src', src);
+        }
       }
-    }
-
-    window.addEventListener('scroll', update, { passive: true });
-    update();
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     applyConfig();
     initNavToggle();
     initReveal();
-    initScrollHint();
+    initCourseImages();
   });
 })();

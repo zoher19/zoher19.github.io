@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
+<body class="home-page">
 
   <header class="navbar">
     <div class="container navbar__inner">
@@ -42,84 +42,26 @@
   <main>
 
     <!-- Hero -->
-    <section class="hero">
-      <div class="container hero__grid">
+    <section class="hero hero--dense">
+      <div class="container">
         <div class="hero__content">
-          <h1 class="hero__title">تعلّم البرمجة بالطريقة الصحيحة: <em>فهم عميق، وتطبيق عملي</em></h1>
-          <p class="hero__desc">دورات مسجّلة مصمّمة لطلاب الجامعات والمبتدئين، تجمع بين شرح منهجي واضح، ومشكلات برمجية محلولة خطوة بخطوة، ومتابعة شخصية مع كل طالب حتى نهاية الدورة.</p>
+          <h1 class="hero__title">تعلّم البرمجة بالطريقة الصحيحة: <em><span class="u-scribble u-scribble--wrap">فهم عميق، وتطبيق عملي</span></em></h1>
+          <ul class="course-stats">
+            <li class="course-stats__item"><svg class="course-stats__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></svg><span><span data-stat="students">+200</span> طالب</span></li>
+            <li class="course-stats__item"><svg class="course-stats__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg><span><span data-stat="followers" dir="ltr">+18.5K</span> متابع</span></li>
+            <li class="course-stats__item"><svg class="course-stats__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.6 3.6-6 8-6"/><path d="m14 17 2.2 2.2L21 14"/></svg><span><span data-stat="mentorship" dir="ltr">1:1</span> متابعة شخصية</span></li>
+          </ul>
+          <p class="hero__desc">دورات مسجّلة لطلاب الجامعات والمبتدئين: شرح منهجي، ومشكلات برمجية محلولة خطوة بخطوة، ومتابعة شخصية حتى نهاية الدورة.</p>
           <div class="hero__actions">
             <a href="#courses" class="btn btn--primary">استعرض الدورات</a>
             <a href="#testimonials" class="btn btn--outline">آراء الطلاب</a>
           </div>
         </div>
-
-        <div class="hero__stats">
-          <div class="stat-card">
-            <span class="stat-card__label">طالب درسوا معنا</span>
-            <span class="stat-card__value" data-stat="students">+200</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__label">متابع على إنستغرام</span>
-            <span class="stat-card__value" data-stat="followers">+18.5K</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__label">متابعة شخصية لكل طالب</span>
-            <span class="stat-card__value" data-stat="mentorship">1:1</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Methodology -->
-    <section class="section">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">منهجيتنا</span>
-          <h2>كيف نعلّم</h2>
-        </div>
-
-        <div class="method-grid">
-          <article class="method-card reveal">
-            <div class="method-card__top">
-              <span class="method-card__number">01</span>
-              <svg class="method-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg>
-            </div>
-            <h3 class="method-card__title">شرح منهجي من الصفر</h3>
-            <p class="method-card__desc">كل مفهوم يُبنى على ما قبله، بتسلسل مدروس يضمن الفهم لا الحفظ.</p>
-          </article>
-
-          <article class="method-card reveal">
-            <div class="method-card__top">
-              <span class="method-card__number">02</span>
-              <svg class="method-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="4 17 10 11 14 15 20 9"/><polyline points="4 7 4 17 14 17"/></svg>
-            </div>
-            <h3 class="method-card__title">تطبيق بعد كل موضوع</h3>
-            <p class="method-card__desc">مشكلات برمجية محلولة، ومهمة عملية، واختبار قصير بعد كل موضوع.</p>
-          </article>
-
-          <article class="method-card reveal">
-            <div class="method-card__top">
-              <span class="method-card__number">03</span>
-              <svg class="method-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.6 3.6-6 8-6"/><path d="m14 17 2.2 2.2L21 14"/></svg>
-            </div>
-            <h3 class="method-card__title">تصحيح ومتابعة شخصية</h3>
-            <p class="method-card__desc">أراجع مهامك واختباراتك بنفسي، وأرد على أسئلتك مباشرة.</p>
-          </article>
-
-          <article class="method-card reveal">
-            <div class="method-card__top">
-              <span class="method-card__number">04</span>
-              <svg class="method-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            </div>
-            <h3 class="method-card__title">مرونة كاملة</h3>
-            <p class="method-card__desc">الدورة مسجّلة، تتعلم في الوقت الذي يناسبك وتعيد أي درس متى شئت.</p>
-          </article>
-        </div>
       </div>
     </section>
 
     <!-- Courses -->
-    <section class="section section--alt" id="courses">
+    <section class="section section--alt section--flush-top" id="courses">
       <div class="container">
         <div class="section__head">
           <h2>الدورات</h2>
@@ -130,40 +72,46 @@
           <!-- C++ -->
           <div class="course-track-wrap">
             <div class="course-track">
-              <h3 class="course-track__title">مسار C++</h3>
+              <h3 class="course-track__title">مسار <bdi dir="ltr">C++</bdi></h3>
               <span class="course-track__count">دورتان</span>
             </div>
             <div class="course-track__grid">
 
-              <article class="course-card reveal">
-                <h4 class="course-card__title">أساسيات C++</h4>
-                <p class="course-card__desc">شرح شامل لأساسيات لغة C++ من الصفر، يغطي منهج مادة البرمجة الأولى في الجامعات.</p>
-                <hr class="price-card__divider">
-                <div class="price-card__row" data-price="cpp-fundamentals">
-                  <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الخميس 26/11</span>
-                  <span class="price-card__price">
-                    <span class="price-card__old" data-offer-old hidden>35 JD</span>
-                    <span class="price-card__new" data-price-jd>35 JD</span>
-                    <span class="price-card__usd" data-price-usd>≈ $49</span>
-                  </span>
+              <a href="courses/cpp-fundamentals.html" class="course-card course-card--media reveal" data-course="cpp-fundamentals">
+                <div class="course-media course-card__media" data-course-image="cpp-fundamentals" data-fallback="C++ Fundamentals">
+                  <img src="assets/images/courses/C%2B%2B.jpeg" width="1600" height="900" alt="دورة أساسيات C++" loading="lazy">
                 </div>
-                <a href="courses/cpp-fundamentals.html" class="btn btn--primary btn--block">تفاصيل دورة أساسيات C++</a>
-              </article>
+                <div class="course-card__body">
+                  <span class="course-card__badge" dir="ltr" lang="en">C++ Fundamentals</span>
+                  <h4 class="course-card__title">أساسيات <bdi dir="ltr">C++</bdi></h4>
+                  <p class="course-card__desc">شرح شامل لأساسيات لغة <bdi dir="ltr">C++</bdi> من الصفر، يغطي منهج مادة البرمجة الأولى في الجامعات.</p>
+                  <div class="course-card__price" data-price="cpp-fundamentals">
+                    <span class="course-card__new" data-price-jd>35 JD</span>
+                    <span class="course-card__old" data-offer-old hidden>35 JD</span>
+                    <span class="price-card__discount" data-offer-discount hidden></span>
+                    <span class="course-card__usd" data-price-usd>≈ $49</span>
+                  </div>
+                  <span class="btn btn--primary btn--block course-card__cta">تفاصيل الدورة</span>
+                </div>
+              </a>
 
-              <article class="course-card reveal">
-                <h4 class="course-card__title">البرمجة الكائنية OOP بلغة C++</h4>
-                <p class="course-card__desc">شرح متكامل لمفاهيم البرمجة الكائنية بلغة C++ بأمثلة واقعية، يغطي منهج المادة في الجامعات.</p>
-                <hr class="price-card__divider">
-                <div class="price-card__row" data-price="cpp-oop">
-                  <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الخميس 26/11</span>
-                  <span class="price-card__price">
-                    <span class="price-card__old" data-offer-old hidden>35 JD</span>
-                    <span class="price-card__new" data-price-jd>35 JD</span>
-                    <span class="price-card__usd" data-price-usd>≈ $49</span>
-                  </span>
+              <a href="courses/cpp-oop.html" class="course-card course-card--media reveal" data-course="cpp-oop">
+                <div class="course-media course-card__media" data-course-image="cpp-oop" data-fallback="OOP in C++">
+                  <img src="assets/images/courses/C%2B%2BOOP.jpeg" width="1254" height="1254" alt="دورة البرمجة الكائنية OOP بلغة C++" loading="lazy">
                 </div>
-                <a href="courses/cpp-oop.html" class="btn btn--primary btn--block">تفاصيل دورة OOP بلغة C++</a>
-              </article>
+                <div class="course-card__body">
+                  <span class="course-card__badge" dir="ltr" lang="en">OOP in C++</span>
+                  <h4 class="course-card__title">البرمجة الكائنية OOP بلغة <bdi dir="ltr">C++</bdi></h4>
+                  <p class="course-card__desc">شرح متكامل لمفاهيم البرمجة الكائنية بلغة <bdi dir="ltr">C++</bdi> بأمثلة واقعية، يغطي منهج المادة في الجامعات.</p>
+                  <div class="course-card__price" data-price="cpp-oop">
+                    <span class="course-card__new" data-price-jd>35 JD</span>
+                    <span class="course-card__old" data-offer-old hidden>35 JD</span>
+                    <span class="price-card__discount" data-offer-discount hidden></span>
+                    <span class="course-card__usd" data-price-usd>≈ $49</span>
+                  </div>
+                  <span class="btn btn--primary btn--block course-card__cta">تفاصيل الدورة</span>
+                </div>
+              </a>
 
             </div>
           </div>
@@ -176,35 +124,41 @@
             </div>
             <div class="course-track__grid">
 
-              <article class="course-card reveal">
-                <h4 class="course-card__title">أساسيات Java</h4>
-                <p class="course-card__desc">شرح شامل لأساسيات لغة Java من الصفر، يغطي منهج مادة البرمجة بلغة Java في الجامعات.</p>
-                <hr class="price-card__divider">
-                <div class="price-card__row" data-price="java-fundamentals">
-                  <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الخميس 26/11</span>
-                  <span class="price-card__price">
-                    <span class="price-card__old" data-offer-old hidden>40 JD</span>
-                    <span class="price-card__new" data-price-jd>40 JD</span>
-                    <span class="price-card__usd" data-price-usd>≈ $56</span>
-                  </span>
+              <a href="courses/java-fundamentals.html" class="course-card course-card--media reveal" data-course="java-fundamentals">
+                <div class="course-media course-card__media" data-course-image="java-fundamentals" data-fallback="Java Fundamentals">
+                  <img src="assets/images/courses/Java.jpeg" width="1600" height="900" alt="دورة أساسيات Java" loading="lazy">
                 </div>
-                <a href="courses/java-fundamentals.html" class="btn btn--primary btn--block">تفاصيل دورة Java</a>
-              </article>
+                <div class="course-card__body">
+                  <span class="course-card__badge" dir="ltr" lang="en">Java Fundamentals</span>
+                  <h4 class="course-card__title">أساسيات Java</h4>
+                  <p class="course-card__desc">شرح شامل لأساسيات لغة Java من الصفر، يغطي منهج مادة البرمجة بلغة Java في الجامعات.</p>
+                  <div class="course-card__price" data-price="java-fundamentals">
+                    <span class="course-card__new" data-price-jd>40 JD</span>
+                    <span class="course-card__old" data-offer-old hidden>40 JD</span>
+                    <span class="price-card__discount" data-offer-discount hidden></span>
+                    <span class="course-card__usd" data-price-usd>≈ $56</span>
+                  </div>
+                  <span class="btn btn--primary btn--block course-card__cta">تفاصيل الدورة</span>
+                </div>
+              </a>
 
-              <article class="course-card reveal">
-                <h4 class="course-card__title">البرمجة الكائنية OOP بلغة Java</h4>
-                <p class="course-card__desc">شرح متكامل لمفاهيم البرمجة الكائنية بأمثلة واقعية، يغطي منهج مادة OOP في الجامعات.</p>
-                <hr class="price-card__divider">
-                <div class="price-card__row" data-price="java-oop">
-                  <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الخميس 26/11</span>
-                  <span class="price-card__price">
-                    <span class="price-card__old" data-offer-old hidden>40 JD</span>
-                    <span class="price-card__new" data-price-jd>40 JD</span>
-                    <span class="price-card__usd" data-price-usd>≈ $56</span>
-                  </span>
+              <a href="courses/java-oop.html" class="course-card course-card--media reveal" data-course="java-oop">
+                <div class="course-media course-card__media" data-course-image="java-oop" data-fallback="OOP in Java">
+                  <img src="assets/images/courses/JavaOOP.jpeg" width="1600" height="900" alt="دورة البرمجة الكائنية OOP بلغة Java" loading="lazy">
                 </div>
-                <a href="courses/java-oop.html" class="btn btn--primary btn--block">تفاصيل دورة OOP بلغة Java</a>
-              </article>
+                <div class="course-card__body">
+                  <span class="course-card__badge" dir="ltr" lang="en">OOP in Java</span>
+                  <h4 class="course-card__title">البرمجة الكائنية OOP بلغة Java</h4>
+                  <p class="course-card__desc">شرح متكامل لمفاهيم البرمجة الكائنية بأمثلة واقعية، يغطي منهج مادة OOP في الجامعات.</p>
+                  <div class="course-card__price" data-price="java-oop">
+                    <span class="course-card__new" data-price-jd>40 JD</span>
+                    <span class="course-card__old" data-offer-old hidden>40 JD</span>
+                    <span class="price-card__discount" data-offer-discount hidden></span>
+                    <span class="course-card__usd" data-price-usd>≈ $56</span>
+                  </div>
+                  <span class="btn btn--primary btn--block course-card__cta">تفاصيل الدورة</span>
+                </div>
+              </a>
 
             </div>
           </div>
@@ -217,25 +171,69 @@
             </div>
             <div class="course-track__grid course-track__grid--single">
 
-              <article class="course-card reveal">
-                <h4 class="course-card__title">أساسيات Python</h4>
-                <p class="course-card__desc">شرح شامل لأساسيات لغة Python من الصفر، اللغة الأسهل للبدء والأكثر طلباً في الذكاء الاصطناعي.</p>
-                <hr class="price-card__divider">
-                <div class="price-card__row" data-price="python-fundamentals">
-                  <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الخميس 26/11</span>
-                  <span class="price-card__price">
-                    <span class="price-card__old" data-offer-old hidden>35 JD</span>
-                    <span class="price-card__new" data-price-jd>35 JD</span>
-                    <span class="price-card__usd" data-price-usd>≈ $49</span>
-                  </span>
+              <a href="courses/python-fundamentals.html" class="course-card course-card--media reveal" data-course="python-fundamentals">
+                <div class="course-media course-card__media" data-course-image="python-fundamentals" data-fallback="Python Fundamentals">
+                  <img src="assets/images/courses/Python.jpeg" width="1600" height="900" alt="دورة أساسيات Python" loading="lazy">
                 </div>
-                <a href="courses/python-fundamentals.html" class="btn btn--primary btn--block">تفاصيل دورة Python</a>
-              </article>
+                <div class="course-card__body">
+                  <span class="course-card__badge" dir="ltr" lang="en">Python Fundamentals</span>
+                  <h4 class="course-card__title">أساسيات Python</h4>
+                  <p class="course-card__desc">شرح شامل لأساسيات لغة Python من الصفر، اللغة الأسهل للبدء والأكثر طلباً في الذكاء الاصطناعي.</p>
+                  <div class="course-card__price" data-price="python-fundamentals">
+                    <span class="course-card__new" data-price-jd>35 JD</span>
+                    <span class="course-card__old" data-offer-old hidden>35 JD</span>
+                    <span class="price-card__discount" data-offer-discount hidden></span>
+                    <span class="course-card__usd" data-price-usd>≈ $49</span>
+                  </div>
+                  <span class="btn btn--primary btn--block course-card__cta">تفاصيل الدورة</span>
+                </div>
+              </a>
 
             </div>
           </div>
 
         </div>
+      </div>
+    </section>
+
+    <!-- المشكلة الحقيقية → كيف نحلها -->
+    <section class="section">
+      <div class="container pain">
+        <span class="block-label block-label--dark">المشكلة الحقيقية</span>
+        <h2 class="pain__title">تفهم الشرح في المحاضرة…<br><span class="u-scribble">بس هل تقدر تحل سؤالاً لوحدك؟<svg class="u-scribble__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5M18 12c46-3.5 98-4.5 160-2.5"/></svg></span></h2>
+        <ul class="pain-list">
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>تفهم الشرح، لكن أول ما تفتح سؤالاً جديداً لوحدك تتوقف.</span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>تحفظ حلول الامتحانات السابقة بدل أن تفهم طريقة التفكير.</span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>تتعلم من فيديوهات متفرقة بلا ترتيب، فتضيع بين المواضيع.</span></li>
+        </ul>
+
+        <span class="block-label block-label--green">كيف نحلها في الدورة</span>
+        <ul class="pain-list">
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="pain-list__body"><span>شرح منهجي من الصفر</span><span class="pain-list__sub">كل مفهوم يُبنى على ما قبله، بتسلسل مدروس يضمن الفهم لا الحفظ.</span></span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="pain-list__body"><span>تطبيق بعد كل موضوع</span><span class="pain-list__sub">مشكلات برمجية محلولة، ومهمة عملية، واختبار قصير بعد كل موضوع.</span></span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="pain-list__body"><span>تصحيح ومتابعة شخصية</span><span class="pain-list__sub">أراجع مهامك واختباراتك بنفسي، وأرد على أسئلتك مباشرة.</span></span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="pain-list__body"><span>مرونة كاملة</span><span class="pain-list__sub">الدورة مسجّلة، تتعلم في الوقت الذي يناسبك وتعيد أي درس متى شئت.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- خريطة الطريق -->
+    <section class="section section--alt">
+      <div class="container roadmap-wrap">
+        <span class="block-label block-label--green">خريطة الطريق</span>
+        <h2 class="roadmap-wrap__title">من التسجيل إلى نهاية الدورة</h2>
+        <ol class="roadmap">
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">1</span><div class="roadmap__body"><strong class="roadmap__title">سجّل بالدورة</strong><span class="roadmap__text">اضغط "سجّل الآن" واختر طريقة الدفع المناسبة لك.</span></div></li>
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">2</span><div class="roadmap__body"><strong class="roadmap__title">حوّل المبلغ</strong><span class="roadmap__text">عبر CliQ داخل الأردن، أو Western Union من خارجه.</span></div></li>
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">3</span><div class="roadmap__body"><strong class="roadmap__title">أرسل صورة الحوالة</strong><span class="roadmap__text">على إنستغرام مع اسم الدورة.</span></div></li>
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">4</span><div class="roadmap__body"><strong class="roadmap__title">فعّل دورتك</strong><span class="roadmap__text">بعد التحقق من الحوالة، تصلك الدورة كاملة.</span></div></li>
+          <li class="roadmap__divider" aria-hidden="true"></li>
+          <li class="roadmap__step"><span class="roadmap__num">5</span><div class="roadmap__body"><strong class="roadmap__title">ادرس على وقتك</strong><span class="roadmap__text">كل موضوع مسجّل، تعيده متى شئت.</span></div></li>
+          <li class="roadmap__step"><span class="roadmap__num">6</span><div class="roadmap__body"><strong class="roadmap__title">حلّ المهمة والاختبار</strong><span class="roadmap__text">بعد كل موضوع، وأرسلهما.</span></div></li>
+          <li class="roadmap__step"><span class="roadmap__num">7</span><div class="roadmap__body"><strong class="roadmap__title">استلم ملاحظاتي</strong><span class="roadmap__text">أراجع حلك وأعيده لك بملاحظات شخصية.</span></div></li>
+          <li class="roadmap__step"><span class="roadmap__num">8</span><div class="roadmap__body"><strong class="roadmap__title">أنهِ المشروع الختامي</strong><span class="roadmap__text">وتخرج من الدورة فاهماً للمادة فعلاً.</span></div></li>
+        </ol>
+        <a href="#courses" class="btn btn--primary btn--block roadmap-wrap__cta">استعرض الدورات</a>
       </div>
     </section>
 

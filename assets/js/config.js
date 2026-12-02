@@ -12,8 +12,8 @@
   var ZOMEN_CONFIG = {
     instagramLink: 'https://www.instagram.com/zoher19_/',
 
-    /* نهاية العرض بتوقيت الأردن. نص الشارة ("حتى الخميس 26/11") يتولّد منه تلقائياً. */
-    offerEndDate: '2026-12-03T23:59:00+03:00',
+    /* نهاية العرض بتوقيت الأردن. نص الشارة ("حتى الأربعاء 9/12") يتولّد منه تلقائياً. */
+    offerEndDate: '2026-12-09T23:59:00+03:00',
 
     stats: {
       students: '+200',
@@ -25,6 +25,11 @@
      * oldPriceJD / oldPriceUSD = السعر الأصلي (يظهر وحده بعد انتهاء العرض).
      * newPriceJD / newPriceUSD = سعر العرض (يظهر فقط قبل offerEndDate).
      * practice = الرقم والنص في كرت "تتضمن الدورة".
+     * hours / count / countUnit = صف الأرقام في أعلى صفحة الدورة، والرقم داخل
+     * نقطة "كيف نحلها في الدورة" (مثال: "100 مشكلة برمجية" أو "+20 تاسك عملي").
+     * nameEn = اسم الدورة بالإنجليزية (الشارة، وبديل الصورة إن فشل تحميلها).
+     * image.src = مسار صورة الدورة من جذر الموقع (أسماء الملفات كما هي؛ + مكتوبة %2B).
+     * image.width / image.height = أبعاد الملف الأصلية.
      */
     courses: {
       'cpp-fundamentals': {
@@ -34,7 +39,12 @@
         newPriceJD: 20,
         oldPriceUSD: 49,
         newPriceUSD: 28,
-        practice: { value: '100', label: 'مشكلة برمجية محلولة' }
+        practice: { value: '100', label: 'مشكلة برمجية محلولة' },
+        hours: '+15',
+        count: '100',
+        countUnit: 'مشكلة برمجية',
+        nameEn: 'C++ Fundamentals',
+        image: { src: 'assets/images/courses/C%2B%2B.jpeg', width: 1600, height: 900 }
       },
       'cpp-oop': {
         title: 'البرمجة الكائنية OOP بلغة C++',
@@ -43,7 +53,12 @@
         newPriceJD: 20,
         oldPriceUSD: 49,
         newPriceUSD: 28,
-        practice: { value: '+20', label: 'تاسك عملي' }
+        practice: { value: '+20', label: 'تاسك عملي' },
+        hours: '+15',
+        count: '+20',
+        countUnit: 'تاسك عملي',
+        nameEn: 'OOP in C++',
+        image: { src: 'assets/images/courses/C%2B%2BOOP.jpeg', width: 1254, height: 1254 }
       },
       'java-fundamentals': {
         title: 'أساسيات Java',
@@ -52,7 +67,12 @@
         newPriceJD: 25,
         oldPriceUSD: 56,
         newPriceUSD: 35,
-        practice: { value: '50', label: 'مشكلة برمجية محلولة' }
+        practice: { value: '50', label: 'مشكلة برمجية محلولة' },
+        hours: '15',
+        count: '50',
+        countUnit: 'مشكلة برمجية',
+        nameEn: 'Java Fundamentals',
+        image: { src: 'assets/images/courses/Java.jpeg', width: 1600, height: 900 }
       },
       'java-oop': {
         title: 'البرمجة الكائنية OOP بلغة Java',
@@ -61,7 +81,12 @@
         newPriceJD: 25,
         oldPriceUSD: 56,
         newPriceUSD: 35,
-        practice: { value: '+20', label: 'تاسك عملي' }
+        practice: { value: '+20', label: 'تاسك عملي' },
+        hours: '+15',
+        count: '+20',
+        countUnit: 'تاسك عملي',
+        nameEn: 'OOP in Java',
+        image: { src: 'assets/images/courses/JavaOOP.jpeg', width: 1600, height: 900 }
       },
       'python-fundamentals': {
         title: 'أساسيات Python',
@@ -70,7 +95,12 @@
         newPriceJD: 20,
         oldPriceUSD: 49,
         newPriceUSD: 28,
-        practice: { value: '50', label: 'مشكلة برمجية محلولة' }
+        practice: { value: '50', label: 'مشكلة برمجية محلولة' },
+        hours: '+15',
+        count: '50',
+        countUnit: 'مشكلة برمجية',
+        nameEn: 'Python Fundamentals',
+        image: { src: 'assets/images/courses/Python.jpeg', width: 1600, height: 900 }
       }
     },
 
@@ -114,9 +144,16 @@
       };
     },
 
+    /** Discount percent of the offer price vs the original price (JD), e.g. 43. */
+    getDiscountPercent: function (slug) {
+      var course = this.getCourse(slug);
+      if (!course || !course.oldPriceJD) return 0;
+      return Math.round((1 - course.newPriceJD / course.oldPriceJD) * 100);
+    },
+
     /**
      * Badge text built from offerEndDate, using the date and weekday as written
-     * in its own UTC offset (Jordan time), e.g. "عرض لفترة محدودة · حتى الخميس 26/11".
+     * in its own UTC offset (Jordan time), e.g. "عرض لفترة محدودة · حتى الأربعاء 9/12".
      */
     getOfferBadgeText: function () {
       var match = /([+-])(\d{2}):(\d{2})$/.exec(this.offerEndDate);

@@ -148,64 +148,583 @@
   color: var(--color-text-secondary);
 }
 
+/* ---------- Course pages + home: section rhythm ----------
+   Tighter vertical spacing, no large empty gaps. */
+.home-page .section,
+.course-page .section {
+  padding-block: var(--space-xl);
+}
+
+.home-page .section__head,
+.course-page .section__head {
+  margin-bottom: var(--space-md);
+}
+
+.course-page .section--tight-top {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 767px) {
+  .home-page .section,
+  .course-page .section {
+    padding-block: var(--space-lg);
+  }
+
+  .course-page .section--tight-top {
+    padding-top: var(--space-md);
+  }
+
+  .home-page .section__head h2,
+  .course-page .section__head h2 {
+    font-size: 1.5rem;
+  }
+}
+
 /* ---------- Course page hero ---------- */
 .course-hero {
-  position: relative;
-  padding-bottom: calc(var(--space-2xl) + var(--space-lg));
+  padding-block: var(--space-lg) var(--space-lg);
+}
+
+.course-hero__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
 }
 
 .course-hero__content {
-  max-width: 760px;
+  min-width: 0;
 }
 
-.course-hero__content h1 {
-  font-size: 2.2rem;
-  line-height: 1.4;
+.course-hero__badge {
+  display: inline-block;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
   margin-bottom: var(--space-sm);
+}
+
+.course-hero__title {
+  font-size: 2.75rem;
+  line-height: 1.4;
+  margin-bottom: var(--space-md);
 }
 
 .course-hero__desc {
   color: var(--color-text-secondary);
   font-size: 1.05rem;
+  max-width: 52ch;
+}
+
+.course-hero__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+/* Course image frame (shared): 16:9, dark green while loading or if the image fails */
+.course-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-primary-dark);
+}
+
+.course-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OOP in C++ image is square (1254×1254): keep its heading in the 16:9 crop */
+.course-media[data-course-image="cpp-oop"] img {
+  object-position: 50% 12%;
+}
+
+.course-media.is-broken img {
+  display: none;
+}
+
+.course-media.is-broken::after {
+  content: attr(data-fallback);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  color: #FFFFFF;
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 1.4rem;
+  text-align: center;
+  direction: ltr;
+}
+
+/* Course hero image: sharp corners + solid offset block shadow (toward the outer/left side in RTL) */
+.course-media--hero {
+  border-radius: 0;
+  border: 2px solid var(--color-primary-dark);
+  box-shadow: -8px 8px 0 var(--color-primary-dark);
+  margin-inline-end: 8px;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .course-media--hero:hover {
+    transform: translate(-3px, 3px);
+    box-shadow: -5px 5px 0 var(--color-primary-dark);
+  }
+}
+
+/* Hand-drawn green underline under one or two words */
+.u-scribble {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.u-scribble__line {
+  position: absolute;
+  inset-inline: -3%;
+  bottom: -0.18em;
+  width: 106%;
+  height: 0.42em;
+  z-index: -1;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  overflow: visible;
+}
+
+.u-scribble__line path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Long underlined phrases (section titles) may wrap: draw the scribble per line. */
+.pain__title .u-scribble,
+.u-scribble--wrap {
+  display: inline;
+  padding-bottom: 0.22em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9.5C42 4 98 2.5 197 6.5M18 12c46-3.5 98-4.5 160-2.5' fill='none' stroke='%230B6E4F' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat left bottom / 100% 0.42em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.pain__title .u-scribble__line,
+.u-scribble--wrap .u-scribble__line {
+  display: none;
+}
+
+/* Stats row: ⏱ hours · ▶ problems/tasks · 👥 students */
+.course-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin-bottom: var(--space-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.course-stats__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.course-stats__item + .course-stats__item::before {
+  content: "·";
+  color: var(--color-strike);
+  font-weight: 700;
+  margin-inline: 12px;
+}
+
+.course-stats__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Price block (hero) */
+.hero-price {
+  gap: 10px;
+}
+
+.hero-price__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.hero-price__new {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  direction: ltr;
+}
+
+.hero-price__old {
+  color: var(--color-strike);
+  text-decoration: line-through;
+  font-size: 1.15rem;
+  direction: ltr;
+}
+
+.hero-price__discount {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.hero-price__usd {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  direction: ltr;
+  margin-inline-start: auto;
+}
+
+.hero-price__offer {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.hero-price__terms {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.hero-price [hidden] {
+  display: none;
+}
+
+.btn--lg {
+  padding-block: 16px;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 1023px) {
+  .course-hero__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .course-hero__title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .course-hero {
+    padding-block: var(--space-md) var(--space-lg);
+  }
+
+  .course-hero__badge {
+    margin-bottom: 12px;
+  }
+
+  .course-hero__title {
+    font-size: 1.7rem;
+    line-height: 1.45;
+    margin-bottom: var(--space-sm);
+  }
+
+  .course-stats {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .course-stats__item {
+    gap: 4px;
+  }
+
+  .course-stats__item + .course-stats__item::before {
+    margin-inline: 7px;
+  }
+
+  .course-stats__icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .course-hero__desc {
+    font-size: 0.95rem;
+  }
+
+  .hero-price {
+    padding: var(--space-sm);
+  }
+
+  .hero-price__new {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .course-stats {
+    font-size: 0.8rem;
+  }
+
+  .course-stats__item {
+    gap: 3px;
+  }
+
+  .course-stats__item + .course-stats__item::before {
+    margin-inline: 5px;
+  }
+
+  .course-stats__icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* ---------- Block labels (shared rhythm) ---------- */
+.block-label {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 5px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+
+.block-label--dark {
+  background: var(--color-primary-dark);
+}
+
+.block-label--green {
+  background: var(--color-primary);
+}
+
+/* ---------- Real problem → How we solve it ---------- */
+.container.pain,
+.container.roadmap-wrap {
+  max-width: 860px;
+}
+
+.pain__title,
+.roadmap-wrap__title {
+  font-size: 2rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.pain-list {
   margin-bottom: var(--space-lg);
 }
 
-/* Scroll hint: arrow + "اسحب للأسفل", fades out once the page scrolls */
-.scroll-hint {
+.pain-list:last-child {
+  margin-bottom: 0;
+}
+
+.pain-list__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 14px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.pain-list__item + .pain-list__item {
+  border-top: 1px solid var(--color-border);
+}
+
+.pain-list__mark {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+.pain-list__mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pain-list__mark--bad {
+  background: var(--color-danger);
+}
+
+.pain-list__mark--good {
+  background: var(--color-primary);
+}
+
+.highlight-card--compact {
+  min-height: 0;
+  padding: var(--space-md);
+  display: block;
+  text-align: start;
+  box-shadow: none;
+  margin-bottom: var(--space-xs);
+}
+
+.highlight-card--compact .highlight-card__text {
+  font-size: 1rem;
+  line-height: 1.9;
+  max-width: none;
+}
+
+.highlight-card__title {
+  font-size: 1.15rem;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-xs);
+}
+
+@media (max-width: 639px) {
+  .pain__title,
+  .roadmap-wrap__title {
+    font-size: 1.45rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .pain-list {
+    margin-bottom: var(--space-md);
+  }
+
+  .pain-list__item {
+    font-size: 0.98rem;
+    padding-block: 12px;
+  }
+
+  .highlight-card--compact {
+    padding: var(--space-sm);
+  }
+}
+
+/* ---------- Roadmap (enrollment → end of course) ---------- */
+.roadmap {
+  position: relative;
+  margin-bottom: var(--space-md);
+}
+
+.roadmap::before {
+  content: "";
   position: absolute;
-  bottom: var(--space-md);
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline-start: 17px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: rgba(11, 110, 79, 0.25);
+}
+
+.roadmap__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: var(--space-sm);
+}
+
+.roadmap__step:last-child {
+  padding-bottom: 0;
+}
+
+.roadmap__num {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+.roadmap__body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  padding-top: 5px;
+  min-width: 0;
+}
+
+.roadmap__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.roadmap__text {
   color: var(--color-text-secondary);
-  font-size: 0.8rem;
-  transition: opacity var(--transition-base), visibility var(--transition-base);
+  font-size: 0.95rem;
 }
 
-.scroll-hint:hover {
-  color: var(--color-primary);
+/* Enrollment phase: highlighted */
+.roadmap__step--enroll .roadmap__num {
+  background: var(--color-primary-dark);
 }
 
-.scroll-hint__arrow {
-  width: 22px;
-  height: 22px;
-  color: var(--color-primary);
-  animation: scroll-hint-bounce 1.6s ease-in-out infinite;
+.roadmap__step--enroll .roadmap__body {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  padding: 10px 14px;
+  margin-top: -4px;
 }
 
-.scroll-hint.is-hidden {
-  opacity: 0;
-  visibility: hidden;
+.roadmap__divider {
+  height: 0;
+  border-top: 1.5px dashed rgba(11, 110, 79, 0.35);
+  margin: 2px 50px var(--space-sm) 0;
+  margin-inline-start: 50px;
+  margin-inline-end: 0;
 }
 
-@keyframes scroll-hint-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
+.roadmap-wrap__cta {
+  max-width: 420px;
 }
 
+@media (max-width: 639px) {
+  .roadmap-wrap__cta {
+    max-width: none;
+  }
+
+  .roadmap__title {
+    font-size: 1rem;
+  }
+
+  .roadmap__text {
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- Final CTA price card ---------- */
 .price-card__note {
   color: var(--color-text-secondary);
   font-size: 0.85rem;
@@ -514,5 +1033,198 @@
 @media (min-width: 1440px) {
   :root {
     --container-max: 1320px;
+  }
+}
+
+/* ---------- Home: dense hero + course card facts ---------- */
+.hero--dense {
+  padding-block: var(--space-lg);
+}
+
+.hero--dense .hero__content {
+  max-width: 820px;
+}
+
+.hero--dense .hero__title {
+  font-size: 2.75rem;
+  margin-bottom: var(--space-sm);
+}
+
+.hero--dense .hero__title em {
+  margin-top: 4px;
+}
+
+.hero--dense .hero__desc {
+  max-width: 60ch;
+  margin-bottom: var(--space-md);
+}
+
+.home-page .section--flush-top {
+  padding-top: var(--space-lg);
+}
+
+/* Home course cards: image on top, content below, whole card is a link */
+.course-card--media {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  height: 100%;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+}
+
+.course-card--media:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.course-card--media:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+.course-card__media {
+  flex-shrink: 0;
+}
+
+.course-card__media img {
+  transition: transform 0.3s ease;
+}
+
+.course-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-md);
+  min-width: 0;
+}
+
+.course-card__badge {
+  align-self: flex-start;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.course-card--media .course-card__desc {
+  flex-grow: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-card__price {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 6px;
+}
+
+.course-card__new {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  direction: ltr;
+}
+
+.course-card__old {
+  color: var(--color-strike);
+  text-decoration: line-through;
+  direction: ltr;
+}
+
+.course-card__usd {
+  margin-inline-start: auto;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  direction: ltr;
+}
+
+.course-card__cta {
+  margin-top: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .course-card--media:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover), 0 18px 40px rgba(7, 59, 44, 0.14);
+  }
+
+  .course-card--media:hover .course-card__media img {
+    transform: scale(1.04);
+  }
+
+  .course-card--media:hover .course-card__cta {
+    background: var(--color-primary-dark);
+  }
+}
+
+@media (max-width: 639px) {
+  .course-card__body {
+    padding: var(--space-sm);
+  }
+}
+
+.price-card__discount {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.pain-list__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.pain-list__sub {
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .hero--dense .hero__title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero--dense {
+    padding-block: var(--space-md);
+  }
+
+  .hero--dense .hero__title {
+    font-size: 1.7rem;
+    line-height: 1.45;
+  }
+
+  .hero--dense .hero__desc {
+    font-size: 0.95rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero--dense .hero__actions .btn {
+    flex: 1;
+    padding-inline: 16px;
+  }
+
+  .home-page .section--flush-top {
+    padding-top: var(--space-md);
   }
 }

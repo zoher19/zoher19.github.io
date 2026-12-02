@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages.css">
 </head>
-<body>
+<body class="course-page">
 
   <header class="navbar">
     <div class="container navbar__inner">
@@ -39,34 +39,77 @@
     </div>
   </header>
 
-  <main>
+  <main data-course="cpp-fundamentals">
 
     <!-- Hero -->
-    <section class="section course-hero">
-      <div class="container">
+    <section class="course-hero">
+      <div class="container course-hero__grid">
         <div class="course-hero__content">
-          <h1>أساسيات C++ — من الصفر حتى الاحتراف في التفكير البرمجي</h1>
-          <p class="course-hero__desc">دورة شاملة تبني لديك أساساً متيناً في البرمجة بلغة C++، بشرح منهجي ومشكلات برمجية محلولة تنقلك من كتابة أول برنامج إلى حل المشكلات البرمجية بثقة.</p>
-          <a href="#course-details" class="btn btn--primary">اكتشف تفاصيل الدورة</a>
+          <span class="course-hero__badge" dir="ltr" lang="en"><bdi dir="ltr">C++</bdi> Fundamentals</span>
+          <h1 class="course-hero__title">ابنِ أساسك في <bdi dir="ltr">C++</bdi>، وحلّ المشكلات البرمجية <span class="u-scribble">بثقة<svg class="u-scribble__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5M18 12c46-3.5 98-4.5 160-2.5"/></svg></span></h1>
+          <ul class="course-stats">
+            <li class="course-stats__item">
+              <svg class="course-stats__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span><span data-course-hours>+15</span> ساعة</span>
+            </li>
+            <li class="course-stats__item">
+              <svg class="course-stats__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5-6-3.5z"/></svg>
+              <span><span data-course-count>100</span> <span data-course-unit>مشكلة برمجية</span></span>
+            </li>
+            <li class="course-stats__item">
+              <svg class="course-stats__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></svg>
+              <span><span data-stat="students">+200</span> طالب</span>
+            </li>
+          </ul>
+          <p class="course-hero__desc">شرح منهجي من الصفر، ومشكلات برمجية محلولة تنقلك من أول برنامج إلى الحل بثقة.</p>
+        </div>
+
+        <div class="course-hero__side">
+          <div class="course-media course-media--hero" data-course-image="cpp-fundamentals" data-fallback="C++ Fundamentals">
+            <img src="../assets/images/courses/C%2B%2B.jpeg" width="1600" height="900" alt="دورة أساسيات C++" loading="eager" fetchpriority="high">
+          </div>
+
+          <div class="price-card hero-price" data-price="cpp-fundamentals">
+            <div class="hero-price__row">
+              <span class="hero-price__new" data-price-jd>35 JD</span>
+              <span class="hero-price__old" data-offer-old hidden>35 JD</span>
+              <span class="hero-price__discount" data-offer-discount hidden></span>
+              <span class="hero-price__usd" data-price-usd>≈ $49</span>
+            </div>
+            <p class="hero-price__offer" data-offer-badge hidden></p>
+            <p class="hero-price__terms">دفعة واحدة · وصول لمدة سنة · متابعة شخصية</p>
+            <a href="../register.html?course=cpp-fundamentals" class="btn btn--primary btn--block btn--lg">سجّل الآن</a>
+          </div>
         </div>
       </div>
-      <a href="#course-details" class="scroll-hint" tabindex="-1" aria-hidden="true">
-        <span>اسحب للأسفل</span>
-        <svg class="scroll-hint__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
-      </a>
     </section>
 
-    <!-- مصممة لمادتك الجامعية -->
-    <section class="section" id="course-details">
-      <div class="container">
-        <div class="highlight-card">
-          <p class="highlight-card__text">إذا كنت مسجّلاً مادة <strong>البرمجة الأولى بلغة C++ (Programming 1 / Computer Programming)</strong>، فهذه الدورة تغطي منهج المادة بالكامل وبنفس تسلسله، مع مشكلات برمجية بنمط أسئلة الامتحانات الجامعية — لتدخل امتحانك وأنت فاهم، لا حافظ.</p>
+    <!-- المشكلة الحقيقية → كيف نحلها -->
+    <section class="section section--tight-top" id="course-details">
+      <div class="container pain">
+        <span class="block-label block-label--dark">المشكلة الحقيقية</span>
+        <h2 class="pain__title">تفهم الشرح في المحاضرة…<br><span class="u-scribble">بس هل تقدر تحل سؤالاً لوحدك؟<svg class="u-scribble__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5M18 12c46-3.5 98-4.5 160-2.5"/></svg></span></h2>
+        <ul class="pain-list">
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>تفهم الشرح، لكن أول ما تفتح سؤالاً جديداً لوحدك تتوقف.</span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>تحفظ حلول الامتحانات السابقة بدل أن تفهم طريقة التفكير.</span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--bad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>تتعلم من فيديوهات متفرقة بلا ترتيب، فتضيع بين المواضيع.</span></li>
+        </ul>
+
+        <span class="block-label block-label--green">كيف نحلها في الدورة</span>
+        <div class="highlight-card highlight-card--compact">
+          <h3 class="highlight-card__title">مصمّمة لمادتك الجامعية</h3>
+          <p class="highlight-card__text">إذا كنت مسجّلاً مادة <strong>البرمجة الأولى بلغة <bdi dir="ltr">C++</bdi> (Programming 1 / Computer Programming)</strong>، فهذه الدورة تغطي منهج المادة بالكامل وبنفس تسلسله، مع مشكلات برمجية بنمط أسئلة الامتحانات الجامعية — لتدخل امتحانك وأنت فاهم، لا حافظ.</p>
         </div>
+        <ul class="pain-list">
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>شرح منهجي من الصفر، بنفس تسلسل منهج المادة الجامعية.</span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span><span data-course-count>100</span> <span data-course-unit>مشكلة برمجية</span> محلولة خطوة بخطوة، تبني طريقة التفكير لا الحفظ.</span></li>
+          <li class="pain-list__item"><span class="pain-list__mark pain-list__mark--good" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span>مهمة واختبار بعد كل موضوع، أصححهما بنفسي وأعيدهما لك مع ملاحظاتي.</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- تتضمن الدورة -->
-    <section class="section">
+    <section class="section section--alt">
       <div class="container">
         <div class="section__head">
           <h2>تتضمن الدورة</h2>
@@ -104,7 +147,7 @@
     </section>
 
     <!-- محتوى الدورة -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="container">
         <div class="section__head">
           <h2>محتوى الدورة</h2>
@@ -202,24 +245,28 @@
       </div>
     </section>
 
-    <!-- آلية الدراسة -->
-    <section class="section">
-      <div class="container">
-        <div class="section__head">
-          <h2>آلية الدراسة</h2>
-        </div>
-        <ol class="steps">
-          <li class="step"><span class="step__number">1</span><span class="step__text">تحصل على الدورة كاملة فور التسجيل</span></li>
-          <li class="step"><span class="step__number">2</span><span class="step__text">تدرس كل موضوع في الوقت الذي يناسبك</span></li>
-          <li class="step"><span class="step__number">3</span><span class="step__text">تحل المهمة والاختبار القصير وترسلهما</span></li>
-          <li class="step"><span class="step__number">4</span><span class="step__text">أراجع حلك وأعيده لك مع ملاحظاتي</span></li>
-          <li class="step"><span class="step__number">5</span><span class="step__text">تنتقل للموضوع التالي بفهم كامل</span></li>
+    <!-- خريطة الطريق -->
+    <section class="section section--alt">
+      <div class="container roadmap-wrap">
+        <span class="block-label block-label--green">خريطة الطريق</span>
+        <h2 class="roadmap-wrap__title">من التسجيل إلى نهاية الدورة</h2>
+        <ol class="roadmap">
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">1</span><div class="roadmap__body"><strong class="roadmap__title">سجّل بالدورة</strong><span class="roadmap__text">اضغط "سجّل الآن" واختر طريقة الدفع المناسبة لك.</span></div></li>
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">2</span><div class="roadmap__body"><strong class="roadmap__title">حوّل المبلغ</strong><span class="roadmap__text">عبر CliQ داخل الأردن، أو Western Union من خارجه.</span></div></li>
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">3</span><div class="roadmap__body"><strong class="roadmap__title">أرسل صورة الحوالة</strong><span class="roadmap__text">على إنستغرام مع اسم الدورة.</span></div></li>
+          <li class="roadmap__step roadmap__step--enroll"><span class="roadmap__num">4</span><div class="roadmap__body"><strong class="roadmap__title">فعّل دورتك</strong><span class="roadmap__text">بعد التحقق من الحوالة، تصلك الدورة كاملة.</span></div></li>
+          <li class="roadmap__divider" aria-hidden="true"></li>
+          <li class="roadmap__step"><span class="roadmap__num">5</span><div class="roadmap__body"><strong class="roadmap__title">ادرس على وقتك</strong><span class="roadmap__text">كل موضوع مسجّل، تعيده متى شئت.</span></div></li>
+          <li class="roadmap__step"><span class="roadmap__num">6</span><div class="roadmap__body"><strong class="roadmap__title">حلّ المهمة والاختبار</strong><span class="roadmap__text">بعد كل موضوع، وأرسلهما.</span></div></li>
+          <li class="roadmap__step"><span class="roadmap__num">7</span><div class="roadmap__body"><strong class="roadmap__title">استلم ملاحظاتي</strong><span class="roadmap__text">أراجع حلك وأعيده لك بملاحظات شخصية.</span></div></li>
+          <li class="roadmap__step"><span class="roadmap__num">8</span><div class="roadmap__body"><strong class="roadmap__title">أنهِ المشروع الختامي</strong><span class="roadmap__text">وتخرج من الدورة فاهماً للمادة فعلاً.</span></div></li>
         </ol>
+        <a href="../register.html?course=cpp-fundamentals" class="btn btn--primary btn--block roadmap-wrap__cta">سجّل الآن</a>
       </div>
     </section>
 
     <!-- لمن هذه الدورة -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="container">
         <div class="section__head">
           <h2>لمن هذه الدورة</h2>
@@ -227,7 +274,7 @@
         <ul class="audience-list">
           <li class="audience-list__item">
             <svg class="audience-list__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>طلاب السنة الأولى المسجّلين مادة البرمجة بلغة C++</span>
+            <span>طلاب السنة الأولى المسجّلين مادة البرمجة بلغة <bdi dir="ltr">C++</bdi></span>
           </li>
           <li class="audience-list__item">
             <svg class="audience-list__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -242,7 +289,7 @@
     </section>
 
     <!-- آراء الطلاب -->
-    <section class="section">
+    <section class="section section--alt">
       <div class="container">
         <div class="section__head">
           <h2>آراء الطلاب</h2>
@@ -256,7 +303,7 @@
     </section>
 
     <!-- الأسئلة الشائعة -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="container">
         <div class="section__head">
           <h2>الأسئلة الشائعة</h2>
@@ -297,14 +344,14 @@
     </section>
 
     <!-- CTA ختامي -->
-    <section class="section">
+    <section class="section section--alt">
       <div class="container">
         <aside class="price-card price-card--cta">
-          <h2 class="price-card__title">أساسيات C++</h2>
+          <h2 class="price-card__title">أساسيات <bdi dir="ltr">C++</bdi></h2>
           <p class="price-card__desc">دورة مسجّلة كاملة + متابعة شخصية على كل مهمة واختبار.</p>
           <hr class="price-card__divider">
           <div class="price-card__row" data-price="cpp-fundamentals">
-            <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الخميس 26/11</span>
+            <span class="price-card__badge" data-offer-badge hidden>عرض لفترة محدودة · حتى الأربعاء 9/12</span>
             <span class="price-card__price">
               <span class="price-card__old" data-offer-old hidden>35 JD</span>
               <span class="price-card__new" data-price-jd>35 JD</span>
